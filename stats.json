@@ -1,0 +1,11 @@
+[
+  {
+    "key": "best-score",
+    "name": "Best Flight",
+    "order": "desc",
+    "keep": "best",
+    "period": "none",
+    "format": "number",
+    "writes": "players"
+  }
+]

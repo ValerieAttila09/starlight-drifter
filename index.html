@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b16">
+    <meta name="description" content="Terbang menembus celah, kumpulkan kristal, dan kejar rekor di Starlight Drifter.">
+    <title>Starlight Drifter</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Starlight Drifter">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>ORBITAL ARCADE</span>
+        </a>
+        <div class="topbar-right">
+          <span class="status"><span class="status-dot"></span> FLIGHT SYSTEMS ONLINE</span>
+          <button class="sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Matikan suara">
+            <span id="sound-icon" aria-hidden="true">♫</span>
+            <span id="sound-label">SUARA ON</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ENDLESS FLIGHT <span>·</span> SECTOR 07</p>
+          <h1>STARLIGHT <span>DRIFTER</span></h1>
+          <p class="intro-copy">Ikuti arus bintang. Temukan celah. Jangan lepaskan kendali.</p>
+        </div>
+        <div class="flight-badge" aria-label="Mode permainan arcade">
+          <span class="badge-orbit" aria-hidden="true"></span>
+          <span>ARCADE<br><strong>SOLO FLIGHT</strong></span>
+        </div>
+      </section>
+
+      <div class="game-layout">
+        <section class="game-panel" aria-label="Area permainan">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="game-canvas" aria-label="Starlight Drifter. Tahan Spasi atau klik untuk berbelok melewati rintangan."></canvas>
+
+            <div class="hud" aria-live="polite">
+              <div class="hud-cell">
+                <span class="hud-label">SKOR</span>
+                <strong class="hud-value" id="score-value">000</strong>
+              </div>
+              <div class="hud-cell hud-center">
+                <span class="hud-label">SEKTOR</span>
+                <strong class="hud-value hud-sector" id="sector-value">01</strong>
+              </div>
+              <div class="hud-cell hud-right">
+                <span class="hud-label">REKOR TERBAIK</span>
+                <strong class="hud-value hud-best" id="best-value">000</strong>
+              </div>
+            </div>
+
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card" id="overlay-card">
+                <div class="overlay-kicker"><span class="mini-star">✦</span> SIGNAL ACQUIRED</div>
+                <h2 id="overlay-title">SIAP<br><span>TERBANG?</span></h2>
+                <p class="overlay-copy" id="overlay-copy">Tahan Spasi atau klik untuk membelok.<br>Lepaskan untuk meluruskan pesawat.</p>
+                <button class="play-button" id="play-button" type="button">
+                  <span id="play-button-label">MULAI TERBANG</span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <p class="space-hint" id="space-hint">ATAU TEKAN <kbd>SPASI</kbd></p>
+              </div>
+            </div>
+
+            <div class="canvas-footer">
+              <span><i class="footer-dot"></i> NAVIGATION ACTIVE</span>
+              <span class="control-note">TAHAN <kbd>SPACE</kbd> / KLIK UNTUK MEMBELOK</span>
+              <span class="quality-label" id="quality-label">QUALITY: HIGH</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="side-card leaderboard-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">FLIGHT RECORDS</p>
+                <h2>GLOBAL <span>RANKING</span></h2>
+              </div>
+              <span class="live-tag"><i></i> LIVE</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-list" aria-live="polite">
+              <p class="board-message">Menghubungkan ke papan skor...</p>
+            </div>
+            <div class="leaderboard-footer">
+              <span>BEST FLIGHT</span>
+              <span>ALL-TIME</span>
+            </div>
+          </section>
+
+          <section class="side-card record-card">
+            <div class="record-icon" aria-hidden="true">✦</div>
+            <div>
+              <p class="eyebrow">PERSONAL BEST</p>
+              <strong class="record-number" id="record-value">000</strong>
+              <span class="record-caption">FLIGHT POINTS</span>
+            </div>
+          </section>
+
+          <section class="side-card briefing-card">
+            <p class="eyebrow">FLIGHT BRIEFING</p>
+            <div class="briefing-line">
+              <span class="briefing-icon turn-icon" aria-hidden="true">↶</span>
+              <p><strong>Belok</strong><br>Tahan Space atau klik</p>
+            </div>
+            <div class="briefing-line">
+              <span class="briefing-icon crystal-icon" aria-hidden="true">◇</span>
+              <p><strong>Kumpulkan</strong><br>Kristal menambah skor</p>
+            </div>
+            <div class="briefing-line">
+              <span class="briefing-icon warning-icon" aria-hidden="true">⌁</span>
+              <p><strong>Waspada</strong><br>Celah makin sempit tiap 10 skor</p>
+            </div>
+          </section>
+
+          <p class="sidebar-footnote">SEBUAH PERJALANAN KECIL MELINTASI KEABADIAN.</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>STARLIGHT DRIFTER <span class="footer-divider">/</span> BUILD 01</span>
+        <span>TERBANG JAUH. PULANG SEBAGAI CAHAYA.</span>
+      </footer>
+    </main>
+    <script src="./game.js" defer></script>
+  </body>
+</html>
